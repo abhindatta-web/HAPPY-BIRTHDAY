@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#ff9a9e, #fad0c4);
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .hidden { display: none; }
+
+    #mainMsg {
+      margin-top: 30px;
+      font-size: 32px;
+      font-weight: bold;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      background: #ff477e;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    /* Cakes smaller */
+    #cake, #candlesLit {
+      width: 200px;
+      margin-top: 20px;
+    }
+
+    #cutCakeImg {
+      width: 230px;
+      margin-top: 20px;
+    }
+
+    /* Slideshow */
+    #slideshow img {
+      width: 60%;
+      max-width: 250px;
+      border-radius: 15px;
+      margin-top: 15px;
+      box-shadow: 0 0 100px rgba(255, 0, 90, 0.4);
+    }
+
+    #messageBox {
+      margin-top: 25px;
+      font-size: 24px;
+      min-height: 40px;
+      font-weight: bold;
+      color: #6b0039;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: #ff2e63;
+      font-size: 22px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1 id="mainMsg">🎉 Happy Birthday Snigdha! 🎉</h1>
+
+  <!-- Music -->
+  <button onclick="document.getElementById('bgm').play()">Play Music Dear 💖</button>
+  <audio id="bgm" src="audio/happy.mp3" loop></audio>
+
+  <!-- Slideshow -->
+  <div id="slideshow" class="hidden">
+    <img id="slideImg" src="images/My Snigdha .jpg">
+  </div>
+
+  <button id="lightBtn">Light Up the Candles ✨</button>
+
+  <!-- Cakes -->
+  <img id="cake" src="" />
+  <img id="candlesLit" class="hidden" src="images/OIP.webp" />
+
+  <button id="cutBtn" class="hidden">Cut the Cake 🎂</button>
+  <img id="cutCakeImg" class="hidden" src="images/cut cake.jpg" />
+
+  <!-- Messages -->
+  <div id="messageBox" class="hidden"></div>
+  <button id="nextMsgBtn" class="hidden">Next Message 💌</button>
+
+  <script>
+    const lightBtn = document.getElementById('lightBtn');
+    const cutBtn = document.getElementById('cutBtn');
+    const cake = document.getElementById('cake');
+    const candlesLit = document.getElementById('candlesLit');
+    const cutCakeImg = document.getElementById('cutCakeImg');
+    const messageBox = document.getElementById('messageBox');
+    const nextMsgBtn = document.getElementById('nextMsgBtn');
+    const slideshow = document.getElementById('slideshow');
+    const slideImg = document.getElementById('slideImg');
+
+    // Slideshow images
+    const slides = [
+      "images/My Snigdha .jpg",
+      "images/Snigdha Abhin (2).jpg",
+      "images/SNIGDHA WITH BABY 3.jpg",
+      "images/SNIGDHA SHIL SHARMA.jpg",
+      "images/Miss Snigdha.jpg",
+      "images/My Snigdha(1).jpg",
+      "images/SNIGDHA ABHIN FIRST PIC_.jpg",
+      "images/SNIGDHA BDAY.png",
+      
+    ];
+
+    let slideIndex = 0;
+
+    function startSlideshow() {
+      slideshow.classList.remove("hidden");
+      setInterval(() => {
+        slideIndex = (slideIndex + 1) % slides.length;
+        slideImg.src = slides[slideIndex];
+      }, 2000);
+    }
+
+    // Messages
+    const messages = [
+      "🎀 You are truly the sweetest and most beautiful person I know ❤️",
+      "✨ You deserve all the happiness in the entire universe my love 💫",
+      "🌸 Thank you for being so special to me 😌💖",
+      "🎉 I hope this birthday brings you endless joy and prosperty, cutie pie! 💕"
+    ];
+    let msgIndex = 0;
+
+    // Typing effect
+    function typeMessage(text) {
+      messageBox.innerHTML = "";
+      messageBox.classList.remove("hidden");
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          messageBox.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, 40);
+        }
+      }
+      type();
+    }
+
+    // Candles
+    lightBtn.onclick = () => {
+      cake.classList.add('hidden');
+      candlesLit.classList.remove('hidden');
+      cutBtn.classList.remove('hidden');
+      startSlideshow();
+    };
+
+    // Cut cake
+    cutBtn.onclick = () => {
+      candlesLit.classList.add('hidden');
+      cutCakeImg.classList.remove('hidden');
+      spawnBalloons();
+      spawnHearts();
+
+      typeMessage(messages[msgIndex]);
+      nextMsgBtn.classList.remove("hidden");
+    };
+
+    nextMsgBtn.onclick = () => {
+      msgIndex++;
+      if (msgIndex < messages.length) {
+        typeMessage(messages[msgIndex]);
+      } else {
+        typeMessage("💖🎉 That's all, my love! Hope you liked everything! 🎂✨");
+        nextMsgBtn.classList.add("hidden");
+      }
+    };
+
+    // Balloons
+    function spawnBalloons() {
+      for (let i = 0; i < 20; i++) {
+        let b = document.createElement('div');
+        b.innerHTML = '🎈';
+        b.style.position = 'fixed';
+        b.style.bottom = '-50px';
+        b.style.left = Math.random() * 100 + 'vw';
+        b.style.fontSize = '40px';
+        b.style.animation = `rise ${3 + Math.random() * 3}s linear forwards`;
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 6000);
+      }
+    }
+
+    // Floating hearts
+    function spawnHearts() {
+      setInterval(() => {
+        let h = document.createElement('div');
+        h.classList.add('heart');
+        h.innerHTML = '❤️';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = 15 + Math.random() * 20 + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+      }, 300);
+    }
+
+  </script>
+
+</body>
+</html>
